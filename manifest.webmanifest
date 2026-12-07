@@ -1,1 +1,16 @@
-{"name":"Fitness Hub","short_name":"Fitness Hub","start_url":"./","display":"standalone","background_color":"#f5f8fe","theme_color":"#f5f8fe"}
+{
+  "name": "Fitness Hub",
+  "short_name": "Fitness Hub",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f8fe",
+  "theme_color": "#f5f8fe",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
