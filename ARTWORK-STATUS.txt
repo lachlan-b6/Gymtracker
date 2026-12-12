@@ -1,8 +1,8 @@
 Lapras | 30th Celebration | 131/128 | cached
-Mega Diancie ex | Ascended Heroes | 267/217 | HTTP Error 503: Service Unavailable
+Mega Diancie ex | Ascended Heroes | 267/217 | downloaded
 Mega Dragonite ex | Ascended Heroes | 271/217 | cached
 Mega Gengar ex | Ascended Heroes | 269/217 | cached
-Mega Hawlucha ex | Ascended Heroes | 268/217 | HTTP Error 502: Bad Gateway
+Mega Hawlucha ex | Ascended Heroes | 268/217 | downloaded
 Mega Scrafty ex | Ascended Heroes | 270/217 | cached
 Garchomp V | Astral Radiance Trainer Gallery | TG23/TG30 | cached
 Lucario | Blister Exclusives | 64/99 | special edition requires review
@@ -10,28 +10,28 @@ Cynthia's Ambition (Full Art) | Brilliant Stars | 169/172 | cached
 Froakie | Chaos Rising | 088/086 | HTTP Error 500: Internal Server Error
 Frogadier | Chaos Rising | 089/086 | cached
 Riolu | Countdown Calendar Promos | 61 | special edition requires review
-Cynthia's Ambition | Crown Zenith: Galarian Gallery | GG60/GG70 | downloaded
+Cynthia's Ambition | Crown Zenith: Galarian Gallery | GG60/GG70 | cached
 Lapras | Crown Zenith: Galarian Gallery | GG05/GG70 | cached
 Giratina V (CN) | Dark Shadow of the Blue Sea (Banish) | 150/131 | special edition requires review
 Lucario (SMShadows) | Deck Exclusives | 71 | special edition requires review
 Lucario (SM Ultra Prism) | Deck Exclusives | 067/156 | special edition requires review
-Cynthia's Roserade | Destined Rivals | 184/182 | HTTP Error 502: Bad Gateway
+Cynthia's Roserade | Destined Rivals | 184/182 | HTTP Error 500: Internal Server Error
 Electrike | Destined Rivals | 196/182 | cached
 Ethan's Adventure | Destined Rivals | 236/182 | cached
-Ethan's Ho-oh ex | Destined Rivals | 230/182 | HTTP Error 500: Internal Server Error
+Ethan's Ho-oh ex | Destined Rivals | 230/182 | downloaded
 Ethan's Typhlosion | Destined Rivals | 190/182 | cached
 Misty's Lapras | Destined Rivals | 194/182 | cached
-Team Rocket's Giovanni | Destined Rivals | 238/182 | HTTP Error 500: Internal Server Error
+Team Rocket's Giovanni | Destined Rivals | 238/182 | HTTP Error 502: Bad Gateway
 Team Rocket's Houndoom | Destined Rivals | 191/182 | cached
 Team Rocket's Meowth | Destined Rivals | 203/182 | cached
-Team Rocket's Moltres ex | Destined Rivals | 229/182 | HTTP Error 502: Bad Gateway
-Team Rocket's Nidoking ex | Destined Rivals | 233/182 | downloaded
-Arcanine | EX Sandstorm | 15 | HTTP Error 500: Internal Server Error
+Team Rocket's Moltres ex | Destined Rivals | 229/182 | HTTP Error 500: Internal Server Error
+Team Rocket's Nidoking ex | Destined Rivals | 233/182 | cached
+Arcanine | EX Sandstorm | 15 | no unique exact match
 Houndour (59) | EX Team Rocket Returns | 59 | HTTP Error 500: Internal Server Error
 Team Rocket's Handiwork (Full Art) | Fates Collide | 124 | cached
-Lucario GX (Full Art) | Forbidden Light | 122 | HTTP Error 500: Internal Server Error
-Lucario | Hidden Fates: Shiny Vault | SV22/SV94 | HTTP Error 502: Bad Gateway
-Riolu | Legendary Treasures | 79 | downloaded
+Lucario GX (Full Art) | Forbidden Light | 122 | HTTP Error 502: Bad Gateway
+Lucario | Hidden Fates: Shiny Vault | SV22/SV94 | downloaded
+Riolu | Legendary Treasures | 79 | cached
 Hisuian Arcanine | Lost Origin Trainer Gallery | TG08/TG30 | cached
 Mega Gardevoir ex | Mega Evolution Promos | 032 | HTTP Error 502: Bad Gateway
 Lapras (Holiday Calendar) | Miscellaneous Cards & Products | 048/202 | special edition requires review
@@ -39,50 +39,50 @@ Lucario (Cosmos Holo) | Miscellaneous Cards & Products | 080/113 | special editi
 Riolu (SDCC 2009) | Miscellaneous Cards & Products | 091/127 | special edition requires review
 Houndoom (JP) | Night Wanderer | 066/064 | special edition requires review
 Houndour | Obsidian Flames | 204/197 | cached
-Lucario | Paldean Fates | 174/091 | downloaded
-Lucario | Plasma Storm | 77 | downloaded
-Lucario | Plasma Storm | 78 | HTTP Error 502: Bad Gateway
+Lucario | Paldean Fates | 174/091 | cached
+Lucario | Plasma Storm | 77 | cached
+Lucario | Plasma Storm | 78 | downloaded
 Lucario | Plasma Storm | 78 | cached
 Riolu (75) | Plasma Storm | 75 | cached
 Lapras | Platinum | 79 | HTTP Error 500: Internal Server Error
-Electrike (Omega) | Primal Clash | 60 | HTTP Error 502: Bad Gateway
+Electrike (Omega) | Primal Clash | 60 | downloaded
 Charmander | Scarlet & Violet Promo | 044 | no unique exact match
 Eevee | Scarlet & Violet Promo | 173 | HTTP Error 500: Internal Server Error
-Victini | Scarlet & Violet Promo | 208 | HTTP Error 500: Internal Server Error
-Lucario & Melmetal GX | Sun & Moon Promo | SM192 | no unique exact match
+Victini | Scarlet & Violet Promo | 208 | no unique exact match
+Lucario & Melmetal GX | Sun & Moon Promo | SM192 | HTTP Error 500: Internal Server Error
 Lucario (Prerelease) | Sun & Moon Promo | SM95 | no unique exact match
-Lapras V | Sword & Shield Base Set | 049/202 | HTTP Error 502: Bad Gateway
-Grotle | Temporal Forces | 164/162 | downloaded
+Lapras V | Sword & Shield Base Set | 049/202 | no unique exact match
+Grotle | Temporal Forces | 164/162 | cached
 Roaring Moon ex (JP) | Terastal Festival ex | 218/187 | special edition requires review
 Lapras | Trading Card Game Classic | 008/034 | special edition requires review
 Lucario & Melmetal GX (Full Art) | Unbroken Bonds | 203 | HTTP Error 500: Internal Server Error
-Lucario | Unified Minds | 117/236 | HTTP Error 500: Internal Server Error
+Lucario | Unified Minds | 117/236 | downloaded
 Bird Keeper | Shining Fates | 066/072 | cached
 Gallade V | Lost Origin Trainer Gallery | TG19/TG30 | cached
 Regigigas VSTAR (JP) | VSTAR Universe | 233/172 | special edition requires review
-Kingdra | Astral Radiance Trainer Gallery | TG03/TG30 | downloaded
+Kingdra | Astral Radiance Trainer Gallery | TG03/TG30 | cached
 Metagross | Ancient Origins | 50/98 | HTTP Error 500: Internal Server Error
 Ditto VMAX | Shining Fates: Shiny Vault | SV119/SV122 | HTTP Error 500: Internal Server Error
-Single Strike Urshifu V (Alternate Full Art) | Battle Styles | 151/163 | downloaded
-Rapid Strike Urshifu V (Alternate Full Art) | Battle Styles | 153/163 | HTTP Error 500: Internal Server Error
+Single Strike Urshifu V (Alternate Full Art) | Battle Styles | 151/163 | cached
+Rapid Strike Urshifu V (Alternate Full Art) | Battle Styles | 153/163 | HTTP Error 502: Bad Gateway
 Flying Pikachu VMAX | Celebrations | 007/025 | cached
 Flying Pikachu V | Celebrations | 006/025 | HTTP Error 500: Internal Server Error
 Lumineon V (Alternate Full Art) | Brilliant Stars | 156/172 | HTTP Error 500: Internal Server Error
-Flareon | Brilliant Stars Trainer Gallery | TG01/TG30 | HTTP Error 500: Internal Server Error
-Jolteon | Brilliant Stars Trainer Gallery | TG04/TG30 | downloaded
+Flareon | Brilliant Stars Trainer Gallery | TG01/TG30 | HTTP Error 502: Bad Gateway
+Jolteon | Brilliant Stars Trainer Gallery | TG04/TG30 | cached
 Eevee | Brilliant Stars Trainer Gallery | TG11/TG30 | cached
 Vaporeon | Brilliant Stars Trainer Gallery | TG02/TG30 | cached
-Zekrom | Brilliant Stars Trainer Gallery | TG05/TG30 | HTTP Error 502: Bad Gateway
+Zekrom | Brilliant Stars Trainer Gallery | TG05/TG30 | downloaded
 Galarian Moltres V | Astral Radiance Trainer Gallery | TG20/TG30 | cached
 Zacian V | Astral Radiance Trainer Gallery | TG21/TG30 | cached
-Galarian Zapdos V | Astral Radiance Trainer Gallery | TG19/TG30 | HTTP Error 500: Internal Server Error
+Galarian Zapdos V | Astral Radiance Trainer Gallery | TG19/TG30 | HTTP Error 502: Bad Gateway
 Galarian Articuno V | Astral Radiance Trainer Gallery | TG16/TG30 | cached
-Zamazenta V | Astral Radiance Trainer Gallery | TG22/TG30 | HTTP Error 500: Internal Server Error
+Zamazenta V | Astral Radiance Trainer Gallery | TG22/TG30 | downloaded
 Hoothoot | Astral Radiance Trainer Gallery | TG12/TG30 | cached
 Smeargle | Silver Tempest Trainer Gallery | TG10/TG30 | HTTP Error 502: Bad Gateway
 Ditto | Crown Zenith: Galarian Gallery | GG22/GG70 | cached
-Friends in Sinnoh (Full Art) | Crown Zenith | 149/159 | HTTP Error 500: Internal Server Error
+Friends in Sinnoh (Full Art) | Crown Zenith | 149/159 | downloaded
 Pikachu V | Sword & Shield Promo | SWSH143 | HTTP Error 500: Internal Server Error
-Lucario VSTAR | Sword & Shield Promo | SWSH291 | HTTP Error 502: Bad Gateway
-Pikachu V | Sword & Shield Promo | SWSH198 | no unique exact match
-Moltres | Sword & Shield Promo | SWSH185 | HTTP Error 502: Bad Gateway
+Lucario VSTAR | Sword & Shield Promo | SWSH291 | HTTP Error 500: Internal Server Error
+Pikachu V | Sword & Shield Promo | SWSH198 | HTTP Error 500: Internal Server Error
+Moltres | Sword & Shield Promo | SWSH185 | no unique exact match
