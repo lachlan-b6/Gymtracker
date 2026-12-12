@@ -1,51 +1,35 @@
-import time,json,re,urllib.request,urllib.parse,pathlib,concurrent.futures
-root=pathlib.Path(__file__).resolve().parents[1]; path=root/'cards.js'; cards=json.loads(path.read_text().split('=',1)[1].strip().rstrip(';'))
-def get(url):
+import json,pathlib,urllib.request,time,concurrent.futures
+root=pathlib.Path(__file__).resolve().parents[1]
+p=root/'cards.js'
+cards=json.loads(p.read_text().split('=',1)[1].strip().rstrip(';'))
+SOURCES = [["Cynthia's Roserade", 'Destined Rivals', '184/182', 'https://images.pokemontcg.io/sv10/184_hires.png'], ["Team Rocket's Giovanni", 'Destined Rivals', '238/182', 'https://images.pokemontcg.io/sv10/238_hires.png'], ["Team Rocket's Moltres ex", 'Destined Rivals', '229/182', 'https://images.pokemontcg.io/sv10/229_hires.png'], ['Arcanine', 'EX Sandstorm', '15', 'https://images.pokemontcg.io/ex2/15_hires.png'], ['Houndour (59)', 'EX Team Rocket Returns', '59', 'https://images.pokemontcg.io/ex7/59_hires.png'], ['Lucario GX (Full Art)', 'Forbidden Light', '122', 'https://images.pokemontcg.io/sm6/122_hires.png'], ['Mega Gardevoir ex', 'Mega Evolution Promos', '032', 'https://den-cards.pokellector.com/423/Mega-Gardevoir-ex.MEP.32.59745.png'], ['Lapras', 'Platinum', '79', 'https://images.pokemontcg.io/pl1/79_hires.png'], ['Charmander', 'Scarlet & Violet Promo', '044', 'https://images.pokemontcg.io/svp/44_hires.png'], ['Eevee', 'Scarlet & Violet Promo', '173', 'https://images.scrydex.com/pokemon/svp-173/medium'], ['Victini', 'Scarlet & Violet Promo', '208', 'https://archives.bulbagarden.net/media/upload/thumb/8/85/VictiniSVPPromo208.jpg/200px-VictiniSVPPromo208.jpg'], ['Lucario & Melmetal GX', 'Sun & Moon Promo', 'SM192', 'https://images.pokemontcg.io/smp/SM192_hires.png'], ['Lucario (Prerelease)', 'Sun & Moon Promo', 'SM95', 'https://images.pokemontcg.io/smp/SM95_hires.png'], ['Lapras V', 'Sword & Shield Base Set', '049/202', 'https://images.pokemontcg.io/swsh1/49_hires.png'], ['Lucario & Melmetal GX (Full Art)', 'Unbroken Bonds', '203', 'https://images.pokemontcg.io/sm10/203_hires.png'], ['Ditto VMAX', 'Shining Fates: Shiny Vault', 'SV119/SV122', 'https://images.pokemontcg.io/swsh45sv/SV119_hires.png'], ['Rapid Strike Urshifu V (Alternate Full Art)', 'Battle Styles', '153/163', 'https://images.pokemontcg.io/swsh5/153_hires.png'], ['Flying Pikachu V', 'Celebrations', '006/025', 'https://images.pokemontcg.io/cel25/6_hires.png'], ['Lumineon V (Alternate Full Art)', 'Brilliant Stars', '156/172', 'https://images.pokemontcg.io/swsh9/156_hires.png'], ['Flareon', 'Brilliant Stars Trainer Gallery', 'TG01/TG30', 'https://images.pokemontcg.io/swsh9tg/TG01_hires.png'], ['Galarian Zapdos V', 'Astral Radiance Trainer Gallery', 'TG19/TG30', 'https://images.pokemontcg.io/swsh10tg/TG19_hires.png'], ['Smeargle', 'Silver Tempest Trainer Gallery', 'TG10/TG30', 'https://images.pokemontcg.io/swsh12tg/TG10_hires.png'], ['Pikachu V', 'Sword & Shield Promo', 'SWSH143', 'https://images.pokemontcg.io/swshp/SWSH143_hires.png'], ['Lucario VSTAR', 'Sword & Shield Promo', 'SWSH291', 'https://images.pokemontcg.io/swshp/SWSH291_hires.png'], ['Pikachu V', 'Sword & Shield Promo', 'SWSH198', 'https://images.pokemontcg.io/swshp/SWSH198_hires.png'], ['Moltres', 'Sword & Shield Promo', 'SWSH185', 'https://images.pokemontcg.io/swshp/SWSH185_hires.png'], ['Giratina V (CN)', 'Dark Shadow of the Blue Sea (Banish)', '150/131', 'https://storage.googleapis.com/images.pricecharting.com/f6o3zm5ap7j5kxj3/240.jpg'], ['Roaring Moon ex (JP)', 'Terastal Festival ex', '218/187', 'https://www.serebii.net/card/terastalfestivalex/218.jpg'], ['Regigigas VSTAR (JP)', 'VSTAR Universe', '233/172', 'https://www.serebii.net/card/vstaruniverse/233.jpg'], ['Lapras', 'Trading Card Game Classic', '008/034', 'https://pkmncards.com/wp-content/uploads/clb_en_008-lapras.png']]
+urls={tuple(x[:3]):x[3] for x in SOURCES}
+urls[('Froakie','Chaos Rising','088/086')]='https://images.scrydex.com/pokemon/me4-88/large'
+urls[('Metagross','Ancient Origins','50/98')]='https://images.pokemontcg.io/xy7/50_hires.png'
+manual={8:('Lucario','64/99'),12:('Riolu','61'),15:('Giratina V (CN)','150/131'),16:('Lucario (SMShadows)','71'),17:('Lucario (SM Ultra Prism)','067/156'),37:('Lapras (Holiday Calendar)','048/202'),38:('Lucario (Cosmos Holo)','080/113'),39:('Riolu (SDCC 2009)','091/127'),40:('Houndoom (JP)','066/064'),57:('Lapras','008/034'),88:('Moltres','SWSH185')}
+manual={v:f'artwork/manual/{k:03}.png' for k,v in manual.items()}
+def process(item):
+ i,c=item; key=(c['name'],c['set'],c['number']); old=c.get('image','')
+ local=manual.get((c['name'],c['number']))
+ if local and (root/local).is_file():
+  c['image']=local;return 'cached'
+ if key==('Moltres','Sword & Shield Promo','SWSH185') and (root/'artwork/manual/moltres-swsh185.png').is_file():
+  c['image']='artwork/manual/moltres-swsh185.png';return 'cached'
+ if old.startswith('artwork/') and (root/old).is_file():return 'cached'
+ url=urls.get(key)
+ if not url:return 'manual review required'
  for attempt in range(3):
   try:
-   with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'FitnessHubArtwork/2.0'}),timeout=25) as r:return r.read()
-  except Exception:
-   if attempt==2:raise
-   time.sleep(2**attempt)
-def norm(s):return re.sub(r'[^a-z0-9]','',s.lower()).lstrip('0')
-def process(item):
- i,c=item; old=c.get('image',''); dest=root/'artwork'/f'{i//90+1:02}'/f'{i+1:03}.png'; num=c['number'].split('/')[0]; name=re.sub(r'\s*\(.*?\)','',c['name']).strip(); lang='ja' if '(JP)' in c['name'] or c['set'] in ['Night Wanderer','VSTAR Universe','Terastal Festival ex'] else 'zh-cn' if '(CN)' in c['name'] else 'en'
- if old.startswith('artwork/') and (root/old).exists():return i,'cached'
- try:
-  if old.startswith('https://images.pokemontcg.io/'):
-   try:
-    data=get(old)
-    if data.startswith(b'\x89PNG\r\n\x1a\n'):
-     dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);c['image']=dest.relative_to(root).as_posix();return i,'downloaded direct'
-   except Exception:pass
-  # Direct set identifiers avoid unreliable search endpoints.
-  codes={'Ascended Heroes':'me2pt5','Destined Rivals':'sv10','EX Sandstorm':'ex2','EX Team Rocket Returns':'ex7','Forbidden Light':'sm6','Hidden Fates: Shiny Vault':'sma','Plasma Storm':'bw8','Platinum':'pl1','Primal Clash':'xy5','Sword & Shield Base Set':'swsh1','Unbroken Bonds':'sm10','Unified Minds':'sm11','Ancient Origins':'xy7','Shining Fates: Shiny Vault':'swsh45sv','Battle Styles':'swsh5','Celebrations':'cel25','Brilliant Stars':'swsh9','Brilliant Stars Trainer Gallery':'swsh9tg','Astral Radiance Trainer Gallery':'swsh10tg','Silver Tempest Trainer Gallery':'swsh12tg','Crown Zenith':'swsh12','Sword & Shield Promo':'swshp','Scarlet & Violet Promo':'svp','Sun & Moon Promo':'smp'}
-  code=codes.get(c['set']); number=num.lstrip('0') if num.isdigit() else num
-  if code and lang=='en':
-   try:
-    data=get(f'https://images.pokemontcg.io/{code}/{number}_hires.png')
-    if not data.startswith(b'\x89PNG\r\n\x1a\n'):raise ValueError('not PNG')
-    dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);c['image']=dest.relative_to(root).as_posix();return i,'downloaded direct set number'
-   except Exception:pass
-  # Match exact set and collector number; do not guess special variants.
-  if lang!='en' or any(x in c['set'] for x in ['Exclusives','Miscellaneous','Calendar','Classic']):raise ValueError('special edition requires review')
-  q=f'number:"{num.lstrip("0")}"'; q+=' name:"'+name+'"'; url='https://api.pokemontcg.io/v2/cards?'+urllib.parse.urlencode({'q':q,'pageSize':100}); rows=json.loads(get(url))['data']; matches=[x for x in rows if norm(x['set']['name'])==norm(c['set']) and norm(x['number'])==norm(num)]
-  if len(matches)!=1:raise ValueError('no unique exact match')
-  data=get(matches[0]['images']['large']);
-  if not data.startswith(b'\x89PNG\r\n\x1a\n'):raise ValueError('not PNG')
-  dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(data); c['image']=dest.relative_to(root).as_posix();return i,'downloaded'
- except Exception as e:
-  try:
-   if lang!='en' and lang!='ja':raise ValueError('manual review')
-   if any(x in c['set'] for x in ['Exclusives','Miscellaneous','Calendar','Classic']):raise ValueError('manual review')
-   base='https://api.tcgdex.net/v2/'+lang
-   sets=json.loads(get(base+'/sets')); matches=[x for x in sets if norm(x['name'])==norm(c['set'])]
-   if len(matches)!=1:raise ValueError('no exact set')
-   st=json.loads(get(base+'/sets/'+matches[0]['id'])); rows=[x for x in st['cards'] if norm(x['localId'])==norm(num) and norm(x['name'])==norm(name)]
-   if len(rows)!=1 or not rows[0].get('image'):raise ValueError('no exact card')
-   data=get(rows[0]['image']+'/high.png')
-   if not data.startswith(b'\x89PNG\r\n\x1a\n'):raise ValueError('not PNG')
-   dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);c['image']=dest.relative_to(root).as_posix();return i,'downloaded TCGdex'
-  except Exception as fallback:return i,str(e)+'; fallback: '+str(fallback)
-with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool: results=list(pool.map(process,enumerate(cards)))
-path.write_text('const SEED='+json.dumps(cards,ensure_ascii=False)+';\n'); (root/'ARTWORK-STATUS.txt').write_text('\n'.join(f'{cards[i]["name"]} | {cards[i]["set"]} | {cards[i]["number"]} | {status}' for i,status in results)+'\n');print(sum(s.startswith('downloaded') or s=='cached' for _,s in results),'of',len(cards),'local images')
+   with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=25) as response:data=response.read(12000000)
+   if data.startswith(b'\x89PNG\r\n\x1a\n'):ext='png'
+   elif data.startswith(b'\xff\xd8\xff'):ext='jpg'
+   elif data[:4]==b'RIFF' and data[8:12]==b'WEBP':ext='webp'
+   else:raise ValueError('not a supported image')
+   dest=root/'artwork'/f'{i//90+1:02}'/f'{i+1:03}.{ext}';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);c['image']=dest.relative_to(root).as_posix();return 'downloaded'
+  except Exception as e:
+   error=str(e);time.sleep(2**attempt)
+ return error
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(process,enumerate(cards)))
+p.write_text('const SEED='+json.dumps(cards,ensure_ascii=False)+';\n')
+(root/'ARTWORK-STATUS.txt').write_text('\n'.join(' | '.join([c['name'],c['set'],c['number'],status]) for c,status in zip(cards,results))+'\n')
+print(sum(s in ('cached','downloaded') for s in results),'of',len(cards),'local images')
