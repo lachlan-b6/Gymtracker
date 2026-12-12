@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b30"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Fitness Hub</title><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css?v=3"></head>
+<body><main><header><div><small>YOUR TRAINING SPACE</small><h1>Fitness <span>Hub</span></h1><p>STRONGER EVERY SESSION</p></div></header>
+<div class="intro"><div><span class="eyebrow">YOUR FOCUS</span><h2>Build strength.<br><em>See progress.</em></h2><p>Chest · Arms · Abs</p></div><div class="target">4 <small>GYM DAYS<br>PER WEEK</small></div></div>
+<nav><button data-tab="game" class="selected">★ Adventure</button><button data-tab="vault">▣ Rewards</button><button data-tab="workouts">◉ Workouts</button><button data-tab="history">▤ History</button><button data-tab="schedule">▦ Schedule</button></nav>
+<section id="game"></section><section id="vault" hidden></section><section id="workouts" hidden><div class="card overview"><div class="eyebrow">TODAY'S SESSION</div><label for="day">CHOOSE YOUR WORKOUT</label><select id="day"></select><h2 id="focus"></h2><p id="hint"></p><div class="progress"><div id="bar"></div></div><div class="progress-footer"><span id="count"></span><span>Keep moving ↗</span></div></div>
+<div class="section-head"><h2>Exercises</h2><span>Tap edit or swap to customise</span></div><div id="exercise-list"></div>
+<button class="secondary full" id="add">＋ Add an exercise</button><button class="primary full" id="finish">Finish & save workout →</button><p class="note">Your logs stay on this device. Export a backup from History before changing phones.</p></section>
+<section id="history" hidden><div class="card"><div class="eyebrow">YOUR JOURNEY</div><h2>Workout history</h2><p class="sub">Every completed session, all in one place.</p><div id="history-list"></div><div class="backup"><button id="export">↓ Export backup</button><label class="import">↑ Import backup<input id="import" type="file" accept="application/json"></label></div></div></section>
+<section id="schedule" hidden><div class="card"><div class="eyebrow">YOUR ROUTINE</div><h2>Training week</h2><p class="sub">Four lifting days. One swim. Two recovery days.</p><div id="schedule-list"></div><p class="note">Wednesday: easy swim, 25–40 minutes. Thursday and Saturday: rest.</p></div></section>
+<dialog id="library-dialog" class="library-dialog"><div class="library-top"><div><span class="eyebrow">EXERCISE LIBRARY</span><h2>Find your next move</h2></div><button id="library-close" class="close-library" aria-label="Close library">✕</button></div><p class="sub">Every exercise works with your home gym. Choose one to add or replace.</p><input id="library-search" class="library-search" type="search" placeholder="Search exercises, muscles or equipment"><div id="library-filters" class="library-filters"></div><div id="library-results" class="library-results"></div><div class="library-custom"><button id="library-custom-add" class="secondary full">＋ Create a custom exercise</button></div></dialog><dialog id="demo-dialog" class="demo-dialog"><div class="library-top"><div><span class="eyebrow">EXERCISE GUIDE</span><h2 id="demo-title">Exercise</h2></div><button id="demo-close" class="close-library" aria-label="Close demonstration">✕</button></div><div id="demo-animation"></div><div id="demo-details"></div><a id="demo-video" class="demo-video" target="_blank" rel="noopener noreferrer">▶ Find a video demonstration</a></dialog><footer>FITNESS HUB · YOUR WORKOUTS, YOUR WAY</footer></main><script src="app.js"></script><script src="cards.js?v=victini-final"></script><script>
+(()=>{const key="fh-adventure-v1";const raw=localStorage.getItem(key);if(!raw)return;try{const g=JSON.parse(raw);const card=SEED.find(c=>c.name.includes("Giratina V")&&c.number==="150/131");if(g.grail&&card?.image){g.grail.image=card.image;localStorage.setItem(key,JSON.stringify(g));}}catch(e){console.warn(e);}})();
+</script><script src="game.js?v=3"></script><script>
+(()=>{const card=SEED.find(c=>c.name.includes("Giratina V")&&c.number==="150/131");if(card?.image&&G.grail){G.grail.image=card.image;gs();drawHome();}})();
+</script><script>
+(()=>{
+ const riolu=SEED.find(c=>c.name.includes('SDCC 2009')&&c.number==='091/127');
+ if(!riolu)return;
+ const originalReveal=reveal;
+ reveal=function(n){
+  if(Number(n)===45&&lvl()>=45&&!G.draws[45]){
+   const c=G.cards.find(c=>c.name===riolu.name&&c.number===riolu.number&&c.set===riolu.set);
+   if(c&&c.status==='pool'){G.draws[45]={ids:[c.id],flips:[],chosen:null};gs();}
+  }
+  return originalReveal(n);
+ };
+ const originalHome=drawHome;
+ drawHome=function(){
+  originalHome();
+  const home=document.getElementById('game');
+  const section=document.createElement('div');section.className='card';
+  section.innerHTML=`<h2>Road to Level 45</h2>${pic(riolu)}<strong>Riolu · SDCC 2009 Comic-Con</strong><p>${money(riolu.price)} · ${Math.min(lvl(),45)}/45</p>`;
+  const grail=[...home.querySelectorAll('.card')].find(el=>el.querySelector('h2')?.textContent==='Road to Level 50');
+  if(grail)grail.before(section);else home.append(section);
+  if(lvl()===44){const next=[...home.querySelectorAll('.card')].find(el=>el.querySelector('h2')?.textContent==='Next reward');if(next?.querySelector('p'))next.querySelector('p').textContent='Level 45 · '+money(riolu.price);}
+ };
+ drawHome();
+})();
+</script></body></html>
