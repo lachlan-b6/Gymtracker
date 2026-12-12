@@ -21,3 +21,5 @@ Mobile-first home gym workout tracker. No account, API, or build step required.
 **Upgrade note:** Uses the same localStorage keys as the previous Fitness Hub 2.0 package, so saved sessions can remain available if you replace the files at the same URL in the same browser.
 
 **Demonstrations:** The built-in animations are stylized movement illustrations, not anatomically precise instruction. The video button opens a YouTube search so you can choose an instructor; videos are not hosted or vetted by the app.
+
+Artwork downloader: run python3 scripts/artwork.py on an internet-enabled computer, or manually run Download card artwork in GitHub Actions. Review ARTWORK-STATUS.txt for unmatched editions.
