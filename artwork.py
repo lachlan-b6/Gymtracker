@@ -18,6 +18,15 @@ def process(item):
     if data.startswith(b'\x89PNG\r\n\x1a\n'):
      dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);c['image']=dest.relative_to(root).as_posix();return i,'downloaded direct'
    except Exception:pass
+  # Direct set identifiers avoid unreliable search endpoints.
+  codes={'Ascended Heroes':'me2pt5','Destined Rivals':'sv10','EX Sandstorm':'ex2','EX Team Rocket Returns':'ex7','Forbidden Light':'sm6','Hidden Fates: Shiny Vault':'sma','Plasma Storm':'bw8','Platinum':'pl1','Primal Clash':'xy5','Sword & Shield Base Set':'swsh1','Unbroken Bonds':'sm10','Unified Minds':'sm11','Ancient Origins':'xy7','Shining Fates: Shiny Vault':'swsh45sv','Battle Styles':'swsh5','Celebrations':'cel25','Brilliant Stars':'swsh9','Brilliant Stars Trainer Gallery':'swsh9tg','Astral Radiance Trainer Gallery':'swsh10tg','Silver Tempest Trainer Gallery':'swsh12tg','Crown Zenith':'swsh12','Sword & Shield Promo':'swshp','Scarlet & Violet Promo':'svp','Sun & Moon Promo':'smp'}
+  code=codes.get(c['set']); number=num.lstrip('0') if num.isdigit() else num
+  if code and lang=='en':
+   try:
+    data=get(f'https://images.pokemontcg.io/{code}/{number}_hires.png')
+    if not data.startswith(b'\x89PNG\r\n\x1a\n'):raise ValueError('not PNG')
+    dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);c['image']=dest.relative_to(root).as_posix();return i,'downloaded direct set number'
+   except Exception:pass
   # Match exact set and collector number; do not guess special variants.
   if lang!='en' or any(x in c['set'] for x in ['Exclusives','Miscellaneous','Calendar','Classic']):raise ValueError('special edition requires review')
   q=f'number:"{num.lstrip("0")}"'; q+=' name:"'+name+'"'; url='https://api.pokemontcg.io/v2/cards?'+urllib.parse.urlencode({'q':q,'pageSize':100}); rows=json.loads(get(url))['data']; matches=[x for x in rows if norm(x['set']['name'])==norm(c['set']) and norm(x['number'])==norm(num)]
